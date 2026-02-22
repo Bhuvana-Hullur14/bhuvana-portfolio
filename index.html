@@ -1,0 +1,268 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bhuvana | Cyber Security Engineer</title>
+
+<style>
+body {
+    margin: 0;
+    background-color: #0a0a0a;
+    color: #00ff88;
+    font-family: 'Courier New', monospace;
+    scroll-behavior: smooth;
+}
+
+header {
+    text-align: center;
+    padding: 80px 20px;
+}
+
+h1 {
+    font-size: 45px;
+    margin: 0;
+}
+
+.typing {
+    font-size: 20px;
+    margin-top: 10px;
+    height: 30px;
+}
+
+button {
+    background: #00ff88;
+    color: black;
+    padding: 10px 20px;
+    border: none;
+    margin: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #00cc66;
+    box-shadow: 0 0 10px #00ff88;
+}
+
+section {
+    padding: 60px 15%;
+}
+
+h2 {
+    border-bottom: 2px solid #00ff88;
+    padding-bottom: 10px;
+}
+
+.card {
+    background: #111;
+    padding: 20px;
+    margin-top: 20px;
+    border-left: 3px solid #00ff88;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 15px #00ff88;
+}
+
+a {
+    color: #00ff88;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* Terminal */
+.terminal {
+    background: black;
+    padding: 20px;
+    margin-top: 30px;
+    border: 2px solid #00ff88;
+    min-height: 150px;
+    font-size: 14px;
+}
+
+.cursor {
+    display: inline-block;
+    width: 10px;
+    background: #00ff88;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    border-top: 1px solid #00ff88;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Bhuvana Shivasharanappa Hullur</h1>
+    <div class="typing" id="typing"></div>
+    <br>
+    <a href="Bhuvana_gitResume.pdf" download="Bhuvana_Resume.pdf">
+    <button>Download Resume</button>
+</a>
+    </a>
+    <a href="#contact">
+        <button>Hire Me</button>
+    </a>
+</header>
+
+<section>
+    <h2>About Me</h2>
+    <div class="card">
+        Passionate Cyber Security student specializing in ethical hacking, secure coding, and network defense. 
+        I focus on identifying vulnerabilities and implementing strong security mechanisms.
+    </div>
+</section>
+
+<section>
+    <h2>Technical Skills</h2>
+    <div class="card">
+        <strong>Cyber Security:</strong> Ethical Hacking, Vulnerability Assessment, 2FA, SQL Injection Prevention  
+        <br><br>
+        <strong>Networking:</strong> OSI Model, TCP/IP, Firewalls, IDS  
+        <br><br>
+        <strong>Tools:</strong> Kali Linux, Wireshark, Nmap, Metasploit, GitHub
+    </div>
+</section>
+
+<section>
+    <h2>Projects</h2>
+
+    <div class="card">
+        <strong>🔐 Secure Authentication System</strong><br><br>
+        Built a backend authentication system using Node.js and MongoDB.
+        Implemented secure password hashing using bcrypt to prevent plaintext storage.
+        Designed REST APIs for user registration and login.
+        <br><br>
+        <strong>Tech Stack:</strong> Node.js, Express.js, MongoDB, Mongoose, bcrypt
+        <br><br>
+        <a href="https://github.com/Bhuvana-Hullur14/secure-auth-system" target="_blank">
+            🔗 View on GitHub
+        </a>
+    </div>
+    <div class="card">
+        <strong>Wireshark Network Traffic Analysis</strong><br><br>
+            Captured and analyzed live network traffic using Wireshark.
+            Studied TCP 3-way handshake, DNS resolution, HTTP requests.
+            Performed protocol inspection and
+            security observation of unencrypted traffic.
+        <br><br>
+        <strong>Tools Used:</strong> Wireshark, Windows, TCP/IP
+        <br><br>
+
+        <a href="https://github.com/Bhuvana-Hullur14/wireshark-packet-analysis" 
+           target="_blank" 
+           class="github-btn">
+          🔗 View on GitHub
+        </a>
+    </div>
+
+    <div class="card">
+        <strong>🛡 Vulnerability Scanner</strong><br><br>
+        Developed a mini security scanner capable of detecting common web vulnerabilities.
+        <br><br>
+        <a href="https://github.com/Bhuvana-Hullur14" target="_blank">
+            🔗 View on GitHub
+        </a>
+    </div>
+
+</section>
+
+
+<section>
+    <h2>Live Cyber Terminal</h2>
+    <div class="terminal" id="terminal">
+        <span id="terminalText"></span><span class="cursor"></span>
+    </div>
+</section>
+
+<section id="contact">
+    <h2>Contact</h2>
+    <div class="card">
+        Email: bhuvanahullur22@gmail.com <br>
+        LinkedIn: <a href="https://www.linkedin.com/in/bhuvana-hullur-758894295" target="_blank">View Profile</a><br>
+        GitHub: <a href="https://github.com/Bhuvana-Hullur14" target="_blank">View Projects</a>
+    </div>
+</section>
+
+<footer>
+    © 2026 Bhuvana | Cyber Security Portfolio
+</footer>
+
+<script>
+// Typing Effect
+const text = ["Cyber Security Engineer", "Network Analyst", "Ethical Hacking Enthusiast"];
+let count = 0;
+let index = 0;
+let currentText = "";
+let letter = "";
+
+(function type(){
+    if(count === text.length){
+        count = 0;
+    }
+    currentText = text[count];
+    letter = currentText.slice(0, ++index);
+
+    document.getElementById("typing").textContent = letter;
+    if(letter.length === currentText.length){
+        count++;
+        index = 0;
+        setTimeout(type, 1000);
+    } else {
+        setTimeout(type, 100);
+    }
+})();
+
+// Terminal Animation
+const terminalLines = [
+"> Initializing security scan...",
+"> Scanning network ports...",
+"> Detecting vulnerabilities...",
+"> Encryption protocols active...",
+"> System secured successfully.",
+"> Welcome HR, I protect digital infrastructures."
+];
+
+let lineIndex = 0;
+let charIndex = 0;
+let terminalOutput = "";
+
+function typeTerminal(){
+    if(lineIndex < terminalLines.length){
+        if(charIndex < terminalLines[lineIndex].length){
+            terminalOutput += terminalLines[lineIndex].charAt(charIndex);
+            document.getElementById("terminalText").textContent = terminalOutput;
+            charIndex++;
+            setTimeout(typeTerminal, 30);
+        } else {
+            terminalOutput += "\n";
+            lineIndex++;
+            charIndex = 0;
+            setTimeout(typeTerminal, 500);
+        }
+    }
+}
+
+typeTerminal();
+</script>
+
+</body>
+</html>
